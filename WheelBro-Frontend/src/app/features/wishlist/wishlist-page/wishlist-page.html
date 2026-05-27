@@ -1,0 +1,28 @@
+<div class="wishlist-container">
+  <div class="wishlist-header">
+    <h1>My Wishlist</h1>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="wishlist.length === 0" class="empty-state">
+    <div class="empty-icon">❤️</div>
+    <h2>Your wishlist is empty</h2>
+    <p>Save items you like and they will appear here</p>
+    <div class="browse-options">
+      <a routerLink="/vehicles" class="btn-primary">Browse Vehicles</a>
+      <a routerLink="/gear" class="btn-primary">Browse Gear</a>
+    </div>
+  </div>
+
+  <!-- Wishlist Items -->
+  <div class="wishlist-grid" *ngIf="wishlist.length > 0">
+    <div *ngFor="let v of wishlist" class="wishlist-item" style="position: relative;">
+      <!-- Remove Button on Top Right -->
+      <button class="remove-btn-corner" (click)="remove(v)" title="Remove from Wishlist">
+        ✕
+      </button>
+
+      <app-card [item]="v"></app-card>
+    </div>
+  </div>
+</div>

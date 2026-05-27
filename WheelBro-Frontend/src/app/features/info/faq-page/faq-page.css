@@ -1,0 +1,58 @@
+.page-header {
+  padding: 4rem 1.5rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #081423 0%, #122b42 100%);
+  color: #fff;
+}
+
+.page-header h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.page-header p {
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.75;
+  color: #cbd5e1;
+}
+
+.faq-list {
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.faq-list article {
+  background: #fff;
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+}
+
+.faq-list h2 {
+  margin-bottom: 0.75rem;
+  color: #0f172a;
+}
+
+.faq-list p {
+  color: #475569;
+  line-height: 1.8;
+}
+
+.section {
+  max-width: 900px;
+  margin: 2rem auto 4rem;
+  padding: 0 1.5rem;
+}
+
+.section a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.section a:hover {
+  text-decoration: underline;
+}

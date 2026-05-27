@@ -1,0 +1,52 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="logo" routerLink="/">
+      <span class="icon">🎡</span>
+      <span class="text">WheelBro</span>
+    </div>
+
+    <div class="nav-links" *ngIf="!currentUser || currentUser.role !== 'ADMIN'">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a routerLink="/vehicles" routerLinkActive="active">Vehicles</a>
+      <a routerLink="/gear" routerLinkActive="active">Gear</a>
+      <a routerLink="/compare" routerLinkActive="active">Compare</a>
+    </div>
+
+    <div class="nav-links" *ngIf="currentUser && currentUser.role === 'ADMIN'">
+      <a routerLink="/admin" routerLinkActive="active">Admin Dashboard</a>
+      <a routerLink="/admin/vehicles" routerLinkActive="active">Manage Vehicles</a>
+      <a routerLink="/admin/gear" routerLinkActive="active">Manage Gear</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-btn ai-btn" title="AI Assistant">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sparkle"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+      </button>
+
+      <button class="icon-btn" routerLink="/compare" title="Compare">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-3"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+      </button>
+
+      <button class="icon-btn" routerLink="/wishlist" title="Wishlist">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="heart"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </button>
+
+      <button *ngIf="currentUser && currentUser.role !== 'ADMIN'" class="icon-btn cart-btn" routerLink="/cart" title="Gear Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart"><path d="M6 6h15l-1.5 9h-13L4 4H2"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg>
+        <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </button>
+
+      <div class="auth-box" *ngIf="!currentUser">
+        <a routerLink="/login" class="btn btn-login">Login</a>
+        <a routerLink="/register" class="btn btn-register">Register</a>
+      </div>
+
+      <div class="user-menu" *ngIf="currentUser">
+        <span class="user-greeting">Hello, {{ currentUser.username }} <span class="role-badge" *ngIf="currentUser.role === 'ADMIN'">(ADMIN)</span></span>
+        <a *ngIf="currentUser.role === 'ADMIN'" routerLink="/admin" class="btn btn-admin">Admin Dashboard</a>
+        <a routerLink="/profile" class="btn btn-profile">Profile</a>
+        <button class="btn btn-logout" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>

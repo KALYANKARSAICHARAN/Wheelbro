@@ -1,0 +1,154 @@
+<div *ngIf="vehicle" class="vehicle-detail">
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <a routerLink="/vehicles">Vehicles</a> >
+    <span>{{ vehicle.brand }} {{ vehicle.name }}</span>
+  </nav>
+
+  <div class="detail-content">
+    <!-- Image Gallery -->
+    <div class="gallery-section">
+      <div class="main-image">
+        <img [src]="selectedImage" [alt]="vehicle.brand + ' ' + vehicle.name" class="main-img" />
+      </div>
+      <div class="thumbnail-gallery" *ngIf="vehicle.gallery && vehicle.gallery.length > 1">
+        <img
+          *ngFor="let img of vehicle.gallery; let i = index"
+          [src]="img"
+          [alt]="'View ' + (i + 1)"
+          class="thumbnail"
+          [class.active]="selectedImage === img"
+          (click)="selectImage(img)"
+        />
+      </div>
+    </div>
+
+    <!-- Vehicle Info -->
+    <div class="info-section">
+      <h1>{{ vehicle.brand }} {{ vehicle.name }}</h1>
+      <p class="vehicle-desc" *ngIf="vehicle.description">{{ vehicle.description }}</p>
+      <div class="price-section">
+        <span class="price">₹{{ vehicle.price }} Lakh</span>
+        <span class="emi">EMI from ₹{{ (vehicle.price * 100000 / 60) | number:'1.0-0' }}/month</span>
+      </div>
+
+      <!-- Key Specs Summary -->
+      <div class="key-specs" *ngIf="vehicle.specs">
+        <div class="spec-item">
+          <span class="spec-label">Engine</span>
+          <span class="spec-value">{{ vehicle.specs['Engine'] || vehicle.cc || 'N/A' }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Power</span>
+          <span class="spec-value">{{ vehicle.specs['Power'] || 'N/A' }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Torque</span>
+          <span class="spec-value">{{ vehicle.specs['Torque'] || 'N/A' }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Top Speed</span>
+          <span class="spec-value">{{ vehicle.specs['Top Speed'] || 'N/A' }}</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn-primary" (click)="addToCompare()">
+          <span *ngIf="!isInCompare">🔄 Add to Compare</span>
+          <span *ngIf="isInCompare">✅ In Compare</span>
+        </button>
+        <button class="btn-secondary" (click)="contactDealer()">
+          📞 Contact Dealer
+        </button>
+        <button class="btn-secondary" (click)="shareVehicle()">
+          📤 Share
+        </button>
+      </div>
+
+      <!-- Contact Dealer Section -->
+      <div class="contact-dealer-section">
+        <h3>🚗 Ready to Buy?</h3>
+        <p>Get in touch with our authorized dealers for test drives, financing options, and the best deals.</p>
+        <div class="contact-options">
+          <button class="contact-btn primary" (click)="contactDealer()">
+            📧 Email Dealer
+          </button>
+          <button class="contact-btn secondary" (click)="callDealer()">
+            📞 Call Now
+          </button>
+          <button class="contact-btn secondary" (click)="scheduleTestDrive()">
+            🗓️ Book Test Drive
+          </button>
+        </div>
+        <div class="dealer-info">
+          <div class="info-item">
+            <span class="icon">📍</span>
+            <span>Multiple locations across India</span>
+          </div>
+          <div class="info-item">
+            <span class="icon">💰</span>
+            <span>Flexible financing options available</span>
+          </div>
+          <div class="info-item">
+            <span class="icon">🔧</span>
+            <span>{{ vehicle.specs?.['Warranty'] || '2 Years' }} warranty included</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Specifications -->
+  <div class="specs-section" *ngIf="specKeys.length > 0">
+    <h2>Detailed Specifications</h2>
+    <div class="specs-grid">
+      <div class="spec-group">
+        <h3>Technical Details</h3>
+        <div class="spec-row" *ngFor="let key of specKeys">
+          <span class="spec-label">{{ key }}</span>
+          <span class="spec-value">{{ vehicle.specs[key] }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="features-section" *ngIf="vehicle.features && vehicle.features.length > 0">
+    <h2>Key Features</h2>
+    <div class="features-grid">
+      <div *ngFor="let feature of vehicle.features" class="feature-item">
+        <div class="feature-icon">✓</div>
+        <span>{{ feature }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Similar Vehicles -->
+  <div class="similar-section" *ngIf="similarVehicles.length > 0">
+    <div class="section-header">
+      <h2>Similar {{ vehicle?.type === 'bike' ? 'Bikes' : 'Cars' }}</h2>
+      <p>Explore other great options in the same category</p>
+    </div>
+    <div class="similar-grid">
+      <app-card
+        *ngFor="let similar of similarVehicles"
+        [item]="similar"
+        [showAddToCart]="false"
+        [showQuantityControls]="false"
+        class="similar-card"
+      ></app-card>
+    </div>
+    <div class="view-more">
+      <a class="btn-outline" routerLink="/vehicles" [queryParams]="{ type: vehicle?.type, category: vehicle?.category }">
+        View All {{ vehicle?.type === 'bike' ? 'Bikes' : 'Cars' }}
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Loading State -->
+<div *ngIf="!vehicle" class="loading-state">
+  <div class="loading-spinner"></div>
+  <p>Loading vehicle details...</p>
+</div>

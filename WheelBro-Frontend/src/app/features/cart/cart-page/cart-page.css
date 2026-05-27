@@ -1,0 +1,153 @@
+.cart-page {
+  padding: 2rem 1.5rem 4rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.cart-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.cart-header p {
+  color: #64748b;
+  margin: 0.5rem 0 0;
+}
+
+.cart-badge {
+  background: #2563eb;
+  color: #fff;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.cart-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.cart-items {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 1rem;
+  background: #fff;
+  border-radius: 24px;
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  align-items: center;
+}
+
+.cart-item img {
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.item-details h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.item-brand,
+.item-specs {
+  margin: 0.35rem 0;
+  color: #475569;
+}
+
+.item-meta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.item-meta input {
+  width: 70px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0.6rem 0.85rem;
+}
+
+.remove-btn {
+  background: transparent;
+  border: 1px solid #f97316;
+  color: #f97316;
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  height: fit-content;
+}
+
+.cart-summary {
+  background: #fff;
+  border-radius: 24px;
+  padding: 1.75rem;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  gap: 1rem;
+}
+
+.cart-summary h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.summary-row,
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.summary-row {
+  color: #475569;
+}
+
+.summary-total {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.checkout-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 1rem 1.3rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .cart-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-item {
+    grid-template-columns: 1fr;
+  }
+
+  .item-meta {
+    grid-template-columns: 1fr;
+  }
+}

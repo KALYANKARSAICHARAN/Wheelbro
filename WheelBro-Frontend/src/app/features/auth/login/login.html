@@ -1,0 +1,46 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="logo">
+        <span class="icon">🎡</span>
+        <span class="text">WheelBro</span>
+      </div>
+      <h2>Welcome Back</h2>
+      <p>Log in to your account</p>
+    </div>
+
+    <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" formControlName="email" placeholder="admin@wheelbro.com or john@example.com">
+        <div class="error-message" *ngIf="getFieldError('email')">{{ getFieldError('email') }}</div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" formControlName="password" placeholder="••••••••">
+        <div class="error-message" *ngIf="getFieldError('password')">{{ getFieldError('password') }}</div>
+      </div>
+
+      <div class="form-group row-group">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="rememberMe">
+          <span class="checkmark"></span>
+          Remember me
+        </label>
+        <a routerLink="/forgot-password" class="forgot-link">Forgot Password?</a>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <button type="submit" class="auth-btn" [disabled]="isSubmitting">
+        <span *ngIf="isSubmitting">Logging in...</span>
+        <span *ngIf="!isSubmitting">Log In</span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Don't have an account? <a routerLink="/register">Register</a></p>
+    </div>
+  </div>
+</div>

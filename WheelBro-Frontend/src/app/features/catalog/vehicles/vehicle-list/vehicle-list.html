@@ -1,0 +1,170 @@
+<div class="vehicle-list-page">
+  <div class="page-grid">
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-title">
+          <h3>Filter vehicles</h3>
+        </div>
+        <div class="panel-body">
+          <!-- Vehicle Type Toggle -->
+          <div class="filter-group">
+            <label class="filter-label">Vehicle Type</label>
+            <div class="category-toggle">
+              <button type="button" [class.active]="selectedType === 'All'" (click)="selectedType = 'All'; applyFilters()">All</button>
+              <button type="button" [class.active]="selectedType === 'bike'" (click)="selectedType = 'bike'; applyFilters()">🏍️ Bike</button>
+              <button type="button" [class.active]="selectedType === 'car'" (click)="selectedType = 'car'; applyFilters()">🚗 Car</button>
+            </div>
+          </div>
+
+          <!-- Search -->
+          <div class="filter-group">
+            <label class="filter-label">Search</label>
+            <input type="search" placeholder="Search vehicles, brands..." [(ngModel)]="searchText" (input)="applyFilters()" class="search-input" />
+          </div>
+
+          <!-- Price Range Slider -->
+          <div class="filter-group">
+            <label class="filter-label">Price Range</label>
+            <div class="price-slider">
+              <div class="price-inputs">
+                <input type="number" placeholder="Min" [(ngModel)]="minPrice" (input)="applyFilters()" class="price-input" />
+                <span class="price-separator">-</span>
+                <input type="number" placeholder="Max" [(ngModel)]="maxPrice" (input)="applyFilters()" class="price-input" />
+              </div>
+              <div class="price-display">
+                ₹{{ minPrice | number }} - ₹{{ maxPrice | number }} Lakh
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Filter -->
+          <div class="filter-group">
+            <label class="filter-label">Brand</label>
+            <select [(ngModel)]="selectedBrand" (change)="applyFilters()" class="filter-select">
+              <option *ngFor="let brand of brandOptions" [value]="brand">{{ brand }}</option>
+            </select>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="filter-group">
+            <label class="filter-label">Category</label>
+            <select [(ngModel)]="selectedCategory" (change)="applyFilters()" class="filter-select">
+              <option *ngFor="let category of categoryOptions" [value]="category">{{ category }}</option>
+            </select>
+          </div>
+
+          <!-- Bike-Specific Filters -->
+          <div *ngIf="selectedType === 'bike'" class="sub-panel">
+            <h4 class="sub-panel-title">🏍️ Bike Filters</h4>
+
+            <div class="filter-group">
+              <label class="filter-label">Engine Capacity</label>
+              <select [(ngModel)]="selectedEngine" (change)="applyFilters()" class="filter-select">
+                <option *ngFor="let engine of engineOptions" [value]="engine">{{ engine }}</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Mileage</label>
+              <select [(ngModel)]="selectedMileage" (change)="applyFilters()" class="filter-select">
+                <option *ngFor="let mileage of mileageOptions" [value]="mileage">{{ mileage }}</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Year</label>
+              <select [(ngModel)]="selectedYear" (change)="applyFilters()" class="filter-select">
+                <option *ngFor="let year of yearOptions" [value]="year">{{ year }}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Car-Specific Filters -->
+          <div *ngIf="selectedType === 'car'" class="sub-panel">
+            <h4 class="sub-panel-title">🚗 Car Filters</h4>
+
+            <div class="filter-group">
+              <label class="filter-label">Fuel Type</label>
+              <select [(ngModel)]="selectedFuel" (change)="applyFilters()" class="filter-select">
+                <option *ngFor="let fuel of fuelOptions" [value]="fuel">{{ fuel }}</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Transmission</label>
+              <select [(ngModel)]="selectedTransmission" (change)="applyFilters()" class="filter-select">
+                <option *ngFor="let transmission of transmissionOptions" [value]="transmission">{{ transmission }}</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Seating Capacity</label>
+              <select [(ngModel)]="selectedSeating" (change)="applyFilters()" class="filter-select">
+                <option *ngFor="let seating of seatingOptions" [value]="seating">{{ seating }} seats</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Year</label>
+              <select [(ngModel)]="selectedYear" (change)="applyFilters()" class="filter-select">
+                <option *ngFor="let year of yearOptions" [value]="year">{{ year }}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Clear Filters Button -->
+          <div class="filter-group">
+            <button type="button" class="clear-filters-btn" (click)="clearAllFilters()">
+              🗑️ Clear All Filters
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="filter-header">
+        <div>
+          <p class="results-count">{{ filteredVehicles.length }} vehicles found</p>
+          <p class="subtext">The Add to Cart action is disabled for vehicles. Use wishlist and compare for smart selection.</p>
+          <p *ngIf="compareCount > 0" class="compare-indicator">Selected {{ compareCount }} vehicle{{ compareCount === 1 ? '' : 's' }} for comparison</p>
+        </div>
+
+        <div class="sort-row">
+          <label>Sort by</label>
+          <select [(ngModel)]="sortOption" (change)="applyFilters()">
+            <option value="">Recommended</option>
+            <option value="low-high">Price: low to high</option>
+            <option value="high-low">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+
+      <div *ngIf="compareCount >= 2" class="compare-action-bar">
+        <button class="btn-primary" [routerLink]="['/compare']">
+          AI Compare ({{ compareCount }} vehicles)
+        </button>
+      </div>
+
+      <div class="vehicle-list-grid">
+        <article class="vehicle-card" *ngFor="let vehicle of filteredVehicles">
+          <label class="compare-checkbox">
+            <input type="checkbox" [checked]="isSelected(vehicle)" (change)="toggleCompare(vehicle)" />
+            Compare
+          </label>
+          <app-card
+            [item]="vehicle"
+            [showAddToCart]="false"
+            [showQuantityControls]="false"
+            [aiRecommendation]="getVehicleAIRecommendation(vehicle.id)">
+          </app-card>
+        </article>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredVehicles.length === 0">
+        <h3>No matches found</h3>
+        <p>Try broadening your filters or selecting a different vehicle type.</p>
+      </div>
+    </main>
+  </div>
+</div>

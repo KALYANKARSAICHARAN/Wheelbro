@@ -1,0 +1,45 @@
+<section class="cart-page">
+  <div class="cart-header">
+    <div>
+      <h1>Your Cart</h1>
+      <p *ngIf="cart.length === 0">Your cart is empty. Add something from the vehicle listing to continue.</p>
+    </div>
+    <div class="cart-badge" *ngIf="cart.length > 0">{{ cart.length }} item(s)</div>
+  </div>
+
+  <div class="cart-grid" *ngIf="cart.length > 0">
+    <div class="cart-items">
+      <div class="cart-item" *ngFor="let item of cart">
+        <img [src]="item.image" [alt]="item.name" />
+        <div class="item-details">
+          <h2>{{ item.name }}</h2>
+          <p class="item-brand">{{ item.brand }}</p>
+          <p class="item-specs">{{ item.specs }}</p>
+          <div class="item-meta">
+            <span>₹ {{ item.price | number }}</span>
+            <span>Qty:</span>
+            <input type="number" min="1" [(ngModel)]="item.quantity" (change)="updateQuantity(item, item.quantity)" />
+          </div>
+        </div>
+        <button class="remove-btn" (click)="remove(item)">Remove</button>
+      </div>
+    </div>
+
+    <aside class="cart-summary">
+      <h2>Order Summary</h2>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>₹ {{ subtotal | number }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Tax (18%)</span>
+        <span>₹ {{ tax | number:'1.0-0' }}</span>
+      </div>
+      <div class="summary-total">
+        <span>Total</span>
+        <strong>₹ {{ total | number:'1.0-0' }}</strong>
+      </div>
+      <button class="checkout-btn" (click)="proceedToCheckout()">Proceed to Checkout</button>
+    </aside>
+  </div>
+</section>

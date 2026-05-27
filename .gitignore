@@ -1,0 +1,53 @@
+# ============================================================
+# WheelBro Monorepo — .gitignore
+# ============================================================
+
+# ── Environment / Secrets ─────────────────────────────────────
+.env
+*.env.local
+*.env.production
+
+# ── IDE / Editor ──────────────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.factorypath
+*.sublime-workspace
+.c9/
+*.launch
+
+# ── OS Files ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Backend (Spring Boot / Maven) ─────────────────────────────
+WheelBro-Backend/wheel_backend/target/
+WheelBro-Backend/wheel_backend/data/
+WheelBro-Backend/wheel_backend/.classpath
+WheelBro-Backend/wheel_backend/.project
+WheelBro-Backend/wheel_backend/.settings/
+WheelBro-Backend/wheel_backend/.factorypath
+WheelBro-Backend/wheel_backend/.mvn/wrapper/maven-wrapper.jar
+WheelBro-Backend/wheel_backend/.sts4-cache
+
+# ── Frontend (Angular) ───────────────────────────────────────
+WheelBro-Frontend/node_modules/
+WheelBro-Frontend/dist/
+WheelBro-Frontend/.angular/
+WheelBro-Frontend/build.log
+
+# ── Docker ────────────────────────────────────────────────────
+mysql-data/
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Gemini CLI ────────────────────────────────────────────────
+.gemini/

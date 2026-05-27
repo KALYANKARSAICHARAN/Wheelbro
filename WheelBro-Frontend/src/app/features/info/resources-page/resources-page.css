@@ -1,0 +1,46 @@
+.page-header {
+  padding: 4rem 1.5rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #081621 0%, #132f4d 100%);
+  color: #fff;
+}
+
+.page-header h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.page-header p {
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.75;
+  color: #cbd5e1;
+}
+
+.section {
+  max-width: 900px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+}
+
+.section.alternate {
+  background: #f8fafc;
+  border-radius: 24px;
+  padding: 2rem;
+}
+
+.section h2 {
+  margin-bottom: 0.85rem;
+  color: #0f172a;
+}
+
+.section p,
+.section ul {
+  color: #475569;
+  line-height: 1.8;
+}
+
+.section ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}

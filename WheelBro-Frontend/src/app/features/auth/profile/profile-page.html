@@ -1,0 +1,47 @@
+<div class="profile-page">
+  <section class="profile-hero">
+    <div>
+      <p class="eyebrow">User profile</p>
+      <h1>Welcome back, {{ currentUser?.username }}</h1>
+      <p class="lead">Manage your account, wishlist, compare list, and saved gears from one place.</p>
+    </div>
+    <button class="btn btn-logout" (click)="logout()">Logout</button>
+  </section>
+
+  <section class="summary-grid">
+    <article class="summary-card">
+      <h3>Profile</h3>
+      <p><strong>Username:</strong> {{ currentUser?.username }}</p>
+      <p><strong>Email:</strong> {{ currentUser?.email }}</p>
+      <p><strong>Role:</strong> <span class="role-badge" [class.admin]="currentUser?.role === 'ADMIN'">{{ currentUser?.role }}</span></p>
+    </article>
+    <article class="summary-card" *ngIf="currentUser?.role === 'ADMIN'">
+      <h3>Administrative Access</h3>
+      <p>You have full access to the catalog and user management systems.</p>
+      <a routerLink="/admin" class="admin-link">Go to Dashboard →</a>
+    </article>
+    <article class="summary-card" *ngIf="currentUser?.role !== 'ADMIN'">
+      <h3>Saved lists</h3>
+      <p><strong>Wishlist:</strong> {{ wishlistCount }} items</p>
+      <p><strong>Compare:</strong> {{ compareCount }} vehicles</p>
+      <p><strong>Cart:</strong> {{ cartCount }} items</p>
+    </article>
+  </section>
+
+  <section class="quick-actions">
+    <h2>Quick access</h2>
+    <div class="action-grid" *ngIf="currentUser?.role !== 'ADMIN'">
+      <a routerLink="/vehicles" class="action-card">Browse Vehicles</a>
+      <a routerLink="/gear" class="action-card">Browse Gear</a>
+      <a routerLink="/wishlist" class="action-card">View Wishlist</a>
+      <a routerLink="/compare" class="action-card">Open Compare</a>
+      <a routerLink="/cart" class="action-card">Go to Cart</a>
+    </div>
+    <div class="action-grid" *ngIf="currentUser?.role === 'ADMIN'">
+      <a routerLink="/admin" class="action-card admin">System Dashboard</a>
+      <a routerLink="/admin/vehicles" class="action-card admin">Inventory: Vehicles</a>
+      <a routerLink="/admin/gear" class="action-card admin">Inventory: Gear</a>
+      <a routerLink="/" class="action-card">Visit Main Site</a>
+    </div>
+  </section>
+</div>

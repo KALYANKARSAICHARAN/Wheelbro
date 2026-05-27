@@ -1,0 +1,89 @@
+# ============================================================
+# WheelBro Docker Compose — Full Stack
+# ============================================================
+# Usage:
+#   docker compose up -d          (start all services)
+#   docker compose down           (stop all services)
+#   docker compose logs -f        (follow all logs)
+#   docker compose down -v        (stop + remove data volumes)
+# ============================================================
+
+services:
+
+  # ── MySQL Database ──────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: wheelbro-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wheelbro}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - wheelbro-network
+    restart: unless-stopped
+
+  # ── Spring Boot Backend ─────────────────────────────────────
+  backend:
+    build:
+      context: ./WheelBro-Backend/wheel_backend
+      dockerfile: Dockerfile
+    container_name: wheelbro-backend
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    environment:
+      # Spring Profile
+      - SPRING_PROFILES_ACTIVE=prod
+      # Database — connects to the 'mysql' service via Docker network
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-wheelbro}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=${MYSQL_ROOT_PASSWORD:-rootpassword}
+      # Email
+      - SPRING_MAIL_HOST=${MAIL_HOST:-smtp.gmail.com}
+      - SPRING_MAIL_PORT=${MAIL_PORT:-587}
+      - SPRING_MAIL_USERNAME=${MAIL_USERNAME:-}
+      - SPRING_MAIL_PASSWORD=${MAIL_PASSWORD:-}
+      # AI
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-flash}
+      # Initialization
+      - APP_INIT_ENABLED=true
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - wheelbro-network
+    restart: unless-stopped
+
+  # ── Angular Frontend (Nginx) ────────────────────────────────
+  frontend:
+    build:
+      context: ./WheelBro-Frontend
+      dockerfile: Dockerfile
+    container_name: wheelbro-frontend
+    ports:
+      - "${FRONTEND_PORT:-4200}:80"
+    depends_on:
+      - backend
+    networks:
+      - wheelbro-network
+    restart: unless-stopped
+
+# ── Volumes ────────────────────────────────────────────────────
+volumes:
+  mysql-data:
+    driver: local
+
+# ── Network ────────────────────────────────────────────────────
+networks:
+  wheelbro-network:
+    driver: bridge

@@ -1,0 +1,17 @@
+target/
+data/
+.git/
+.gitignore
+.classpath
+.project
+.settings/
+.factorypath
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.github/
+*.md
+Dockerfile
+.dockerignore

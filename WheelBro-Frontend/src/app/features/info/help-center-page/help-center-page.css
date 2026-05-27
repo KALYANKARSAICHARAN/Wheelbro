@@ -1,0 +1,61 @@
+.page-header {
+  padding: 4rem 1.5rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #102038 0%, #183053 100%);
+  color: #fff;
+}
+
+.page-header h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.page-header p {
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.75;
+  color: #d3dce8;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  max-width: 1100px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+
+.support-card {
+  background: #fff;
+  border-radius: 22px;
+  padding: 2rem;
+  box-shadow: 0 16px 44px rgba(14, 30, 60, 0.08);
+}
+
+.support-card h2 {
+  margin-bottom: 0.75rem;
+  color: #0f172a;
+}
+
+.support-card p {
+  color: #475569;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.support-card a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.support-card a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+}

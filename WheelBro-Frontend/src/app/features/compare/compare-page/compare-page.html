@@ -1,0 +1,156 @@
+<div class="compare-container">
+  <div class="compare-header">
+    <h1>Compare Vehicles</h1>
+    <div class="header-actions">
+      <button *ngIf="vehicles.length > 0" class="btn-secondary" (click)="clearAll()">
+        Clear All
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="vehicles.length === 0" class="empty-state">
+    <div class="empty-icon">⚖️</div>
+    <h2>No vehicles to compare</h2>
+    <p>Add vehicles from the catalog to start comparing</p>
+    <div class="browse-options">
+      <a routerLink="/vehicles" [queryParams]="{type: 'car'}" class="btn-primary">Browse Cars 🚗</a>
+      <a routerLink="/vehicles" [queryParams]="{type: 'bike'}" class="btn-primary">Browse Bikes 🏍️</a>
+    </div>
+  </div>
+
+  <!-- Comparison Content -->
+  <div *ngIf="vehicles.length > 0" class="comparison-content">
+    <!-- Vehicle Cards -->
+    <div class="vehicle-cards">
+      <div *ngFor="let vehicle of vehicles" class="vehicle-card">
+        <div class="card-header">
+          <button class="remove-btn" (click)="removeFromCompare(vehicle)" title="Remove from comparison">
+            ✕
+          </button>
+        </div>
+        <div class="card-image">
+          <img [src]="vehicle.image || vehicle.images?.[0]" [alt]="vehicle.name" />
+        </div>
+        <div class="card-info">
+          <h3>{{ vehicle.brand }} {{ vehicle.name }}</h3>
+          <div class="price">₹{{ vehicle.price.toLocaleString() }}</div>
+          <div class="rating" *ngIf="vehicle.rating">
+            <span class="stars">★</span> {{ vehicle.rating }}/5
+          </div>
+        </div>
+      </div>
+
+      <!-- Add More Slot -->
+      <div *ngIf="vehicles.length < 4" class="add-more-card">
+        <div class="add-more-content">
+          <div class="add-icon">+</div>
+          <span>Add More</span>
+          <div class="add-more-links">
+            <a routerLink="/vehicles" [queryParams]="{type: 'car'}">Cars</a>
+            <span> | </span>
+            <a routerLink="/vehicles" [queryParams]="{type: 'bike'}">Bikes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specifications Table -->
+    <div class="specs-section">
+      <h2>Specifications Comparison</h2>
+      <div class="specs-table-container">
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th class="spec-header">Specification</th>
+              <th *ngFor="let vehicle of vehicles" class="vehicle-header">
+                {{ vehicle.brand }} {{ vehicle.name }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let spec of specs" [class.highlight]="isDifferent(spec)">
+              <td class="spec-label">{{ spec.label }}</td>
+              <td *ngFor="let vehicle of vehicles" class="spec-value">
+                {{ getSpecValue(vehicle, spec) }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- AI Recommendation -->
+    <div *ngIf="vehicles.length >= 2" class="ai-section">
+      <div class="ai-header">
+        <h2>🤖 AI Recommendation</h2>
+        <button
+          class="generate-btn"
+          (click)="generateAIRecommendation()"
+          [disabled]="isLoadingAI"
+        >
+          <span *ngIf="!isLoadingAI">🔄 Generate New</span>
+          <span *ngIf="isLoadingAI">⏳ Analyzing...</span>
+        </button>
+      </div>
+
+      <div *ngIf="showRecommendation" class="ai-recommendation">
+        <div *ngIf="isLoadingAI" class="loading">
+          <div class="spinner"></div>
+          <p>🤖 AI is analyzing the vehicles...</p>
+        </div>
+        <div *ngIf="!isLoadingAI" class="recommendation-content">
+          <div class="ai-header">
+            <h3>🤖 AI Comparison Analysis</h3>
+            <div class="best-choice" *ngIf="getBestVehicle()">
+              <div class="best-badge">🏆 BEST CHOICE</div>
+              <div class="best-vehicle">
+                <strong>{{ getBestVehicle()?.brand }} {{ getBestVehicle()?.name }}</strong>
+                <span class="best-reason">{{ getBestReason() }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="recommendation-text" [innerHTML]="aiRecommendation"></div>
+        </div>
+      </div>
+
+      <div *ngIf="!showRecommendation && !isLoadingAI" class="ai-placeholder">
+        <p>Click "Generate New" to get AI-powered comparison insights</p>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-section">
+      <h2>Quick Stats</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Best Value</h3>
+          <div *ngIf="getBestValue()" class="stat-value">
+            {{ getBestValue()?.brand }} {{ getBestValue()?.name }}
+          </div>
+          <div *ngIf="!getBestValue()" class="stat-value">-</div>
+        </div>
+        <div class="stat-card">
+          <h3>Most Affordable</h3>
+          <div class="stat-value">
+            {{ getCheapest()?.brand }} {{ getCheapest()?.name }}
+          </div>
+        </div>
+        <div class="stat-card">
+          <h3>Highest Rated</h3>
+          <div *ngIf="getHighestRated()" class="stat-value">
+            {{ getHighestRated()?.brand }} {{ getHighestRated()?.name }}
+          </div>
+          <div *ngIf="!getHighestRated()" class="stat-value">-</div>
+        </div>
+        <div class="stat-card">
+          <h3>Price Range</h3>
+          <div class="stat-value">
+            ₹{{ getMinPrice().toLocaleString() }} -
+            ₹{{ getMaxPrice().toLocaleString() }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

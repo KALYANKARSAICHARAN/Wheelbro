@@ -1,0 +1,66 @@
+<div class="card" [routerLink]="getRouterLink()" style="cursor:pointer;">
+  <div class="card-media">
+    <img class="item-img" [src]="getItemImage()" [alt]="item.name" />
+    <div class="card-overlay">
+      <button *ngIf="showWishlist" class="wishlist-btn" (click)="$event.stopPropagation(); toggleWishlist()" aria-label="Toggle wishlist">
+        <span *ngIf="isInWishlist()">❤️</span>
+        <span *ngIf="!isInWishlist()">🤍</span>
+      </button>
+      <div class="rating" *ngIf="item.rating">
+        ★ {{ item.rating }}
+      </div>
+      <div *ngIf="item.discount" class="discount-badge">
+        {{ item.discount }}% OFF
+      </div>
+      <!-- AI Recommendation Badge -->
+      <div *ngIf="aiRecommendation" class="ai-recommendation-badge" [class]="getRecommendationClass()">
+        <span class="ai-icon">🤖</span>
+        <span class="ai-text">{{ getRecommendationText() }}</span>
+        <div class="ai-tooltip">
+          <strong>{{ aiRecommendation.reasoning }}</strong><br>
+          Match Score: {{ aiRecommendation.matchScore }}/10
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="brand-row">
+      <span class="brand-name">{{ item.brand }}</span>
+      <span class="item-type">{{ item.type | titlecase }}</span>
+    </div>
+
+    <h3 class="item-title">{{ item.name }}</h3>
+
+    <!-- Specs Table for Vehicles & Gear -->
+    <div class="specs-table" *ngIf="getSpecsArray().length > 0" (click)="$event.stopPropagation()">
+      <div class="spec-row" *ngFor="let spec of getSpecsArray()">
+        <span class="spec-key">{{ spec.key }}</span>
+        <span class="spec-val">{{ spec.value }}</span>
+      </div>
+    </div>
+
+    <div class="price-row">
+      <span class="price">
+        ₹{{ item.price | number }}
+        <span *ngIf="item.type === 'bike' || item.type === 'car'"> Lakh</span>
+      </span>
+      <span *ngIf="item.originalPrice && item.originalPrice > item.price" class="original-price">
+        ₹{{ item.originalPrice | number }}
+        <span *ngIf="item.type === 'bike' || item.type === 'car'"> Lakh</span>
+      </span>
+    </div>
+
+    <div class="actions-row" (click)="$event.stopPropagation()">
+      <button
+        *ngIf="showAddToCart && !isVehicle()"
+        class="btn btn-primary"
+        (click)="addToCart()"
+      >
+        Add to Cart
+      </button>
+      <a class="btn btn-view" [routerLink]="getRouterLink()">View Details →</a>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,90 @@
+.profile-page {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1.5rem 3rem;
+}
+
+.profile-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #2563eb;
+  font-size: 0.8rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.1rem;
+}
+
+.lead {
+  margin: 0.75rem 0 0;
+  color: #475569;
+}
+
+.btn-logout {
+  border: none;
+  background: #ef4444;
+  color: #fff;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  background: #fff;
+  padding: 1.5rem;
+}
+
+.summary-card h3 {
+  margin-top: 0;
+}
+
+.quick-actions h2 {
+  margin-bottom: 1rem;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.action-card {
+  display: block;
+  text-decoration: none;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 20px;
+  padding: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .summary-grid,
+  .action-grid,
+  .profile-hero {
+    grid-template-columns: 1fr;
+  }
+  .profile-hero {
+    align-items: flex-start;
+  }
+}

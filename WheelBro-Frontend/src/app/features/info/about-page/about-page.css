@@ -1,0 +1,84 @@
+.page-header {
+  padding: 4rem 1.5rem 2rem;
+  background: linear-gradient(135deg, #07101e 0%, #0f1e33 100%);
+  color: #fff;
+  text-align: center;
+}
+
+.page-header .content-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page-header h1 {
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  margin-bottom: 1rem;
+}
+
+.page-header p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.section {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.8rem;
+  color: #101828;
+}
+
+.section p,
+.section ul {
+  color: #44546f;
+  line-height: 1.8;
+}
+
+.section ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.section li {
+  margin-bottom: 0.8rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin: 3rem auto 4rem;
+}
+
+.cta-button,
+.cta-secondary {
+  display: inline-block;
+  padding: 0.95rem 1.7rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cta-button {
+  background: #0066ff;
+  color: #fff;
+}
+
+.cta-secondary {
+  background: rgba(0, 102, 255, 0.08);
+  color: #0f172a;
+}
+
+@media (max-width: 640px) {
+  .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

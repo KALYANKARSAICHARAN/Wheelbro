@@ -1,0 +1,433 @@
+<div class="admin-shell">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">⚙️</span>
+      <span class="brand-name">WheelBro <em>Admin</em></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item" [class.active]="activeTab === 'stats'" (click)="activeTab = 'stats'">
+        <span class="nav-icon">📊</span> Statistics
+      </button>
+      <button class="nav-item" [class.active]="activeTab === 'vehicles'" (click)="activeTab = 'vehicles'">
+        <span class="nav-icon">🚗</span> Vehicles
+      </button>
+      <button class="nav-item" [class.active]="activeTab === 'gear'" (click)="activeTab = 'gear'">
+        <span class="nav-icon">🧤</span> Gear
+      </button>
+      <button class="nav-item" [class.active]="activeTab === 'users'" (click)="activeTab = 'users'">
+        <span class="nav-icon">👥</span> Users
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <div class="admin-avatar">{{ (currentUser?.username || 'A')[0].toUpperCase() }}</div>
+        <div class="admin-info">
+          <p class="admin-name">{{ currentUser?.username }}</p>
+          <p class="admin-role">{{ currentUser?.role }}</p>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- ── Main Panel ── -->
+  <main class="admin-main">
+
+    <!-- ═══════ STATS TAB ═══════ -->
+    <section *ngIf="activeTab === 'stats'" class="tab-panel">
+      <div class="page-header">
+        <h1>Dashboard Overview</h1>
+        <p>Real-time platform statistics</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card blue">
+          <div class="stat-icon">🚗</div>
+          <div class="stat-data">
+            <p class="stat-label">Total Vehicles</p>
+            <h2 class="stat-num">{{ vehicles.length }}</h2>
+          </div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-icon">🧤</div>
+          <div class="stat-data">
+            <p class="stat-label">Gear Items</p>
+            <h2 class="stat-num">{{ gearItems.length }}</h2>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">👥</div>
+          <div class="stat-data">
+            <p class="stat-label">Total Users</p>
+            <h2 class="stat-num">{{ stats?.totalUsers || 0 }}</h2>
+          </div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">🛡️</div>
+          <div class="stat-data">
+            <p class="stat-label">Admin Accounts</p>
+            <h2 class="stat-num">{{ stats?.adminCount || 0 }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-row">
+        <div class="glass-panel activity-panel">
+          <h3>Recent Activity</h3>
+          <ul class="activity-list">
+            <li *ngFor="let act of recentActivity" class="activity-item">
+              <span class="act-pill" [class]="act.type.toLowerCase()">{{ act.type }}</span>
+              <span class="act-text">{{ act.action }}</span>
+              <span class="act-time">{{ act.time | date:'shortTime' }}</span>
+            </li>
+            <li *ngIf="recentActivity.length === 0" class="no-activity">No activity yet.</li>
+          </ul>
+        </div>
+
+        <div class="glass-panel maintenance-panel">
+          <h3>⚠️ Danger Zone</h3>
+          <p>Reset the backend database to base seed state. This removes all custom items added via admin.</p>
+          <button class="danger-btn" (click)="resetDatabase()">🗑️ Reset to Seed State</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ VEHICLES TAB ═══════ -->
+    <section *ngIf="activeTab === 'vehicles'" class="tab-panel">
+      <div class="page-header">
+        <div>
+          <h1>Vehicle Catalog</h1>
+          <p>{{ vehicles.length }} vehicles in catalog (static + database)</p>
+        </div>
+        <button class="primary-btn" id="add-vehicle-btn" (click)="prepareNewVehicle()">+ Add Vehicle</button>
+      </div>
+
+      <div class="table-wrapper glass-panel">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Brand</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let v of vehicles">
+              <td><img [src]="v.image" [alt]="v.name" class="thumb" /></td>
+              <td class="bold-cell">{{ v.name }}</td>
+              <td>{{ v.brand }}</td>
+              <td><span class="type-chip" [class]="v.type">{{ v.type | titlecase }}</span></td>
+              <td>{{ v.category }}</td>
+              <td class="price-cell">₹{{ v.price | number }} L</td>
+              <td class="action-cell">
+                <button class="edit-btn" (click)="editVehicle(v)">✏️ Edit</button>
+                <button class="del-btn" (click)="removeVehicle(v.id)">🗑️</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══════ GEAR TAB ═══════ -->
+    <section *ngIf="activeTab === 'gear'" class="tab-panel">
+      <div class="page-header">
+        <div>
+          <h1>Gear Catalog</h1>
+          <p>{{ gearItems.length }} gear items in catalog (static + database)</p>
+        </div>
+        <button class="primary-btn" id="add-gear-btn" (click)="prepareNewGear()">+ Add Gear</button>
+      </div>
+
+      <div class="table-wrapper glass-panel">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Brand</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let g of gearItems">
+              <td><img [src]="g.image" [alt]="g.name" class="thumb" /></td>
+              <td class="bold-cell">{{ g.name }}</td>
+              <td>{{ g.brand }}</td>
+              <td>{{ g.category }}</td>
+              <td class="price-cell">₹{{ g.price | number }}</td>
+              <td>
+                <span class="stock-dot" [class.in]="g.inStock" [class.out]="!g.inStock">
+                  {{ g.inStock ? 'In Stock' : 'Out' }}
+                </span>
+              </td>
+              <td class="action-cell">
+                <button class="edit-btn" (click)="editGear(g)">✏️ Edit</button>
+                <button class="del-btn" (click)="removeGear(g.id)">🗑️</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ═══════ USERS TAB ═══════ -->
+    <section *ngIf="activeTab === 'users'" class="tab-panel">
+      <div class="page-header">
+        <div>
+          <h1>User Management</h1>
+          <p>{{ users.length }} registered accounts</p>
+        </div>
+        <button class="primary-btn" id="add-user-btn" (click)="prepareNewUser()">+ Add User</button>
+      </div>
+
+      <div class="section-search">
+        <input class="search-input" [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange()"
+          placeholder="🔍  Search by name or email…" />
+        <button class="refresh-btn" (click)="loadUsers()">↺ Refresh</button>
+      </div>
+
+      <div class="table-wrapper glass-panel">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of filteredUsers">
+              <td class="muted">{{ user.id }}</td>
+              <td class="bold-cell">{{ user.username }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <select class="role-select" [(ngModel)]="user.role" (change)="updateUserRole(user)">
+                  <option value="USER">USER</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+              </td>
+              <td>
+                <button class="del-btn" (click)="deleteUser(user.id)"
+                  [disabled]="user.id === currentUser?.id">🗑️</button>
+              </td>
+            </tr>
+            <tr *ngIf="filteredUsers.length === 0">
+              <td colspan="5" class="empty-row">No users found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════
+     MODAL: Add / Edit Vehicle
+══════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="isEditingVehicle" (click)="isEditingVehicle = false">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ editingVehicle.id ? '✏️ Edit Vehicle' : '🚗 Add New Vehicle' }}</h2>
+      <button class="close-btn" (click)="isEditingVehicle = false">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Vehicle Name *</label>
+          <input [(ngModel)]="editingVehicle.name" placeholder="e.g. R15 V4" />
+        </div>
+        <div class="form-group">
+          <label>Brand *</label>
+          <input [(ngModel)]="editingVehicle.brand" placeholder="e.g. Yamaha" />
+        </div>
+        <div class="form-group">
+          <label>Type *</label>
+          <select [(ngModel)]="editingVehicle.type">
+            <option value="bike">🏍️ Bike</option>
+            <option value="car">🚗 Car</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input [(ngModel)]="editingVehicle.category" placeholder="e.g. Sport, SUV, Cruiser" />
+        </div>
+        <div class="form-group">
+          <label>Price (Lakh ₹) *</label>
+          <input type="number" [(ngModel)]="editingVehicle.price" placeholder="e.g. 1.85" />
+        </div>
+        <div class="form-group">
+          <label>Engine Displacement</label>
+          <input [(ngModel)]="editingVehicle.engine" placeholder="e.g. 155cc" />
+        </div>
+        <div class="form-group">
+          <label>Power Output</label>
+          <input [(ngModel)]="editingVehicle.power" placeholder="e.g. 18.4 PS" />
+        </div>
+        <div class="form-group">
+          <label>Mileage / Range</label>
+          <input [(ngModel)]="editingVehicle.mileage" placeholder="e.g. 40 kmpl" />
+        </div>
+        <div class="form-group span-2">
+          <label>Main Image URL *</label>
+          <input [(ngModel)]="editingVehicle.image" placeholder="https://…" />
+        </div>
+        <div class="form-group span-2">
+          <label>Gallery Images (comma-separated URLs)</label>
+          <input [(ngModel)]="editingVehicle.galleryInput" placeholder="url1, url2, url3" />
+        </div>
+        <div class="form-group span-2">
+          <label>Features (comma-separated)</label>
+          <input [(ngModel)]="editingVehicle.featuresInput" placeholder="ABS, LED lights, TFT Display" />
+        </div>
+        <div class="form-group span-2">
+          <label>Description</label>
+          <textarea [(ngModel)]="editingVehicle.description" rows="2" placeholder="Short tagline…"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="cancel-btn" (click)="isEditingVehicle = false">Cancel</button>
+      <button class="save-btn" (click)="saveVehicle()">
+        {{ editingVehicle.id ? '💾 Update Vehicle' : '🚀 Add to Catalog' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MODAL: Add / Edit Gear
+══════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="isEditingGear" (click)="isEditingGear = false">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ editingGear.id ? '✏️ Edit Gear' : '🧤 Add New Gear' }}</h2>
+      <button class="close-btn" (click)="isEditingGear = false">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Item Name *</label>
+          <input [(ngModel)]="editingGear.name" placeholder="e.g. K6 Helmet" />
+        </div>
+        <div class="form-group">
+          <label>Brand *</label>
+          <input [(ngModel)]="editingGear.brand" placeholder="e.g. AGV" />
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select [(ngModel)]="editingGear.category">
+            <option value="Helmet">Helmet</option>
+            <option value="Jacket">Jacket</option>
+            <option value="Gloves">Gloves</option>
+            <option value="Boots">Boots</option>
+            <option value="Suit">Suit</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Price (₹) *</label>
+          <input type="number" [(ngModel)]="editingGear.price" placeholder="e.g. 25000" />
+        </div>
+        <div class="form-group">
+          <label>Original Price (₹)</label>
+          <input type="number" [(ngModel)]="editingGear.originalPrice" placeholder="e.g. 27500" />
+        </div>
+        <div class="form-group">
+          <label>Material</label>
+          <input [(ngModel)]="editingGear.materialSpec" placeholder="e.g. Carbon Fiber" />
+        </div>
+        <div class="form-group">
+          <label>Weight</label>
+          <input [(ngModel)]="editingGear.weightSpec" placeholder="e.g. 1.25 kg" />
+        </div>
+        <div class="form-group">
+          <label>Compatibility</label>
+          <input [(ngModel)]="editingGear.compatibility" placeholder="e.g. Universal" />
+        </div>
+        <div class="form-group span-2">
+          <label>Main Image URL *</label>
+          <input [(ngModel)]="editingGear.image" placeholder="https://…" />
+        </div>
+        <div class="form-group span-2">
+          <label>Features (comma-separated)</label>
+          <input [(ngModel)]="editingGear.featuresInput" placeholder="ECE Certified, Ventilation, Sun visor" />
+        </div>
+        <div class="form-group span-2">
+          <label>Description</label>
+          <textarea [(ngModel)]="editingGear.description" rows="2" placeholder="Short tagline…"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="editingGear.inStock" />
+            <span>In Stock</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="cancel-btn" (click)="isEditingGear = false">Cancel</button>
+      <button class="save-btn" (click)="saveGear()">
+        {{ editingGear.id ? '💾 Update Gear' : '🚀 Add to Catalog' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MODAL: Add User
+══════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="isEditingUser" (click)="isEditingUser = false">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>👤 Create User Account</h2>
+      <button class="close-btn" (click)="isEditingUser = false">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group span-2">
+          <label>Username *</label>
+          <input [(ngModel)]="editingUser.username" placeholder="johndoe" />
+        </div>
+        <div class="form-group span-2">
+          <label>Email *</label>
+          <input type="email" [(ngModel)]="editingUser.email" placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" [(ngModel)]="editingUser.password" placeholder="••••••••" />
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select [(ngModel)]="editingUser.role">
+            <option value="USER">USER</option>
+            <option value="ADMIN">ADMIN</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="cancel-btn" (click)="isEditingUser = false">Cancel</button>
+      <button class="save-btn" (click)="saveUser()">🚀 Create User</button>
+    </div>
+  </div>
+</div>
