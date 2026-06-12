@@ -6,6 +6,10 @@ import com.wheelbro.wheel_backend.model.Gear;
 import com.wheelbro.wheel_backend.model.Vehicle;
 import com.wheelbro.wheel_backend.repository.GearRepository;
 import com.wheelbro.wheel_backend.repository.VehicleRepository;
+import com.wheelbro.wheel_backend.model.AppStatus;
+import com.wheelbro.wheel_backend.model.CloudApp;
+import com.wheelbro.wheel_backend.repository.AppStatusRepository;
+import com.wheelbro.wheel_backend.repository.CloudAppRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,12 +26,16 @@ public class DataInitializer implements CommandLineRunner {
     private final GearRepository gearRepository;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AppStatusRepository appStatusRepository;
+    private final CloudAppRepository cloudAppRepository;
 
-    public DataInitializer(VehicleRepository vehicleRepository, GearRepository gearRepository, UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public DataInitializer(VehicleRepository vehicleRepository, GearRepository gearRepository, UserRepository userRepository, PasswordEncoder passwordEncoder, AppStatusRepository appStatusRepository, CloudAppRepository cloudAppRepository) {
         this.vehicleRepository = vehicleRepository;
         this.gearRepository = gearRepository;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.appStatusRepository = appStatusRepository;
+        this.cloudAppRepository = cloudAppRepository;
     }
 
     @Override
@@ -41,6 +49,44 @@ public class DataInitializer implements CommandLineRunner {
         if (userRepository.count() == 0) {
             initUsers();
         }
+        if (appStatusRepository.count() == 0) {
+            initStatuses();
+        }
+        if (cloudAppRepository.count() == 0) {
+            initCloudApps();
+        }
+    }
+
+    private void initStatuses() {
+        appStatusRepository.save(new AppStatus("INIT", "The app is being initialized"));
+        appStatusRepository.save(new AppStatus("WAITING_FOR_BOOT", "The app is booting"));
+        appStatusRepository.save(new AppStatus("RUNNING", "The app is running"));
+        appStatusRepository.save(new AppStatus("STOPPING", "The app is being stopped"));
+        appStatusRepository.save(new AppStatus("STOPPED", "The app is not running"));
+        appStatusRepository.save(new AppStatus("BOOT_FAILURE", "The app has failed during boot"));
+        System.out.println("Initialized App Statuses");
+    }
+
+    private void initCloudApps() {
+        AppStatus stopped = appStatusRepository.findByValue("STOPPED").get();
+        AppStatus running = appStatusRepository.findByValue("RUNNING").get();
+
+        CloudApp app1 = new CloudApp();
+        app1.setName("Inventory Service");
+        app1.setStatus(running);
+        cloudAppRepository.save(app1);
+
+        CloudApp app2 = new CloudApp();
+        app2.setName("Payment Gateway");
+        app2.setStatus(stopped);
+        cloudAppRepository.save(app2);
+
+        CloudApp app3 = new CloudApp();
+        app3.setName("Auth Provider");
+        app3.setStatus(running);
+        cloudAppRepository.save(app3);
+
+        System.out.println("Initialized Sample Cloud Apps");
     }
 
     private void initUsers() {
